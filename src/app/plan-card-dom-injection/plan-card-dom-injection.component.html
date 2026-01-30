@@ -1,0 +1,69 @@
+<div class="plan-card">
+
+  <div class="plan-accent"></div>
+
+  <h2 class="plan-title">{{ plan.name }}</h2>
+  <hr />
+
+  <!-- Time of Use -->
+  <div class="tou-header">Time of use rates</div>
+
+  <div class="tou-tabs">
+    <label>
+      <input type="radio" name="tou"
+        [checked]="selectedTab === 'weekday'"
+        (click)="selectTab('weekday')" />
+      Weekday
+    </label>
+
+    <label>
+      <input type="radio" name="tou"
+        [checked]="selectedTab === 'weekend'"
+        (click)="selectTab('weekend')" />
+      Weekend
+    </label>
+
+    <span class="enlarge" (click)="openOverlay('chart')"> <span>+</span> Enlarge graph</span>
+  </div>
+
+  <!-- Chart -->
+  <div class="chart">
+    <img [src]="plan.chartImage" alt="Usage chart" />
+  </div>
+
+  <!-- Daily Charges -->
+  <div class="row" >
+    <span>Daily charges</span>
+    <strong>
+      {{
+        (plan.dailyCharges.network +
+         plan.dailyCharges.admin +
+         plan.dailyCharges.metering)
+         | currency:'USD':'symbol':'1.4-4'
+      }}
+      / day
+    </strong>
+     <span  (click)="openOverlay('daily')">+</span>
+  </div>
+
+  <!-- Expandable TOU -->
+  <div class="row expandable" >
+    <span>Time of use rates in detail</span>
+    <span  (click)="openOverlay('rates')">+</span>
+  </div>
+
+  <div class="row">
+    <span>Savings of CO₂ p.a.</span>
+    <strong>{{ plan.co2SavingsKg }} kg</strong>
+  </div>
+
+  <div class="row">
+    <span>Saved flights*</span>
+    <strong>{{ plan.savedFlights }} flights</strong>
+  </div>
+
+  <button *ngIf="active" (click)="onSelectPlan(plan)" class="primary-btn">
+    Select & continue
+  </button>
+
+</div>

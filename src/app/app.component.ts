@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Plan } from './models/plan.model';
 
 @Component({
   selector: 'app-root',

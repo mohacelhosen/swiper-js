@@ -1,0 +1,105 @@
+<div class="plan-card">
+
+  <div class="plan-accent"></div>
+
+  <h2 class="plan-title">{{ plan.name }}</h2>
+  <hr />
+
+  <!-- Time of Use -->
+  <div class="tou-header">Time of use rates</div>
+
+  <div class="tou-tabs">
+    <label>
+      <input type="radio" name="tou"
+        [checked]="selectedTab === 'weekday'"
+        (click)="selectTab('weekday')" />
+      Weekday
+    </label>
+
+    <label>
+      <input type="radio" name="tou"
+        [checked]="selectedTab === 'weekend'"
+        (click)="selectTab('weekend')" />
+      Weekend
+    </label>
+
+    <span class="enlarge"  (click)="toggle('chart')"> <span>+</span> Enlarge graph</span>
+  </div>
+
+  <!-- Chart -->
+  <div class="chart">
+    <img [src]="plan.chartImage" alt="Usage chart" />
+  </div>
+
+  <!-- Daily Charges -->
+  <div class="row">
+    <span>Daily charges</span>
+    <strong>
+      {{
+        (plan.dailyCharges.network +
+         plan.dailyCharges.admin +
+         plan.dailyCharges.metering)
+         | currency:'USD':'symbol':'1.4-4'
+      }}
+      / day
+    </strong>
+     <span (click)="toggle('daily')">+</span>
+  </div>
+
+  <!-- Expandable TOU -->
+  <div class="row expandable">
+    <span>Time of use rates in detail</span>
+    <span (click)="toggle('rates')">+</span>
+  </div>
+
+  <div class="row">
+    <span>Savings of CO₂ p.a.</span>
+    <strong>{{ plan.co2SavingsKg }} kg</strong>
+  </div>
+
+  <div class="row">
+    <span>Saved flights*</span>
+    <strong>{{ plan.savedFlights }} flights</strong>
+  </div>
+
+  <button *ngIf="active" class="primary-btn">
+    Select & continue
+  </button>
+
+</div>
+
+
+
+<div class="overlay-backdrop" *ngIf="openOverlay !== 'none'" (click)="closeOverlay()">
+  <div class="overlay-card" (click)="$event.stopPropagation()">
+
+    <!-- DAILY -->
+    <ng-container *ngIf="openOverlay === 'daily'">
+      <h3>Daily charges</h3>
+      <div>Network: {{ plan.dailyCharges.network | currency }}</div>
+      <div>Admin: {{ plan.dailyCharges.admin | currency }}</div>
+      <div>Metering: {{ plan.dailyCharges.metering | currency }}</div>
+    </ng-container>
+
+    <!-- RATES -->
+    <ng-container *ngIf="openOverlay === 'rates'">
+      <h3>Time of use rates</h3>
+      <h4>Import</h4>
+      <div>Off Peak: {{ plan.importRates.offPeak | currency }}</div>
+      <div>Shoulder: {{ plan.importRates.shoulder | currency }}</div>
+      <div>Peak: {{ plan.importRates.peak | currency }}</div>
+
+      <h4>Export</h4>
+      <div>Off Peak: {{ plan.exportRates.offPeak | currency }}</div>
+      <div>Shoulder: {{ plan.exportRates.shoulder | currency }}</div>
+      <div>Peak: {{ plan.exportRates.peak | currency }}</div>
+    </ng-container>
+
+    <!-- CHART -->
+    <ng-container *ngIf="openOverlay === 'chart'">
+      <h3>Usage chart</h3>
+      <img [src]="plan.chartImage" class="chart-large" />
+    </ng-container>
+
+  </div>
+</div>

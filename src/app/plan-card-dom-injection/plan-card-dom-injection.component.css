@@ -1,0 +1,77 @@
+.plan-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-accent {
+  height: 6px;
+  background: linear-gradient(to right, #00a8a8, #b4d900, #ffd000);
+  border-radius: 6px 6px 0 0;
+  margin: -20px -20px 16px;
+}
+
+.plan-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.tou-tabs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.chart-placeholder {
+  height: 180px;
+  background: #f2f4f7;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  margin: 16px 0;
+}
+
+.chart {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.chart img {
+  width: 100%;
+  height: auto;
+  max-height: 60vh;    
+  object-fit: contain; 
+  display: block;
+}
+
+.enlarge{
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid #eee;
+}
+
+.primary-btn {
+  margin-top: auto;
+  background: #0aa6a6;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}

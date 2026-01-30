@@ -1,0 +1,11 @@
+<div class="carousel-container">
+
+  <button class="nav left" (click)="prev()">‹</button>
+
+  <swiper-container #swiperEl init="false">
+    <ng-content></ng-content>
+  </swiper-container>
+
+  <button class="nav right" (click)="next()">›</button>
+
+</div>

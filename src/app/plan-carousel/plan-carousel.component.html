@@ -1,0 +1,26 @@
+<div class="carousel-container">
+  <swiper-container #swiperEle init="false" class="plan-swiper">
+    <swiper-slide
+      *ngFor="let plan of plans; let i = index"
+      class="plan-slide"
+      [class.active]="isActive(i)"
+      [class.side]="isSide(i)">
+      
+      <!-- <app-plan-card
+        [plan]="plan"
+        [active]="isActive(i)">
+      </app-plan-card> -->
+
+      <app-plan-card-dom-injection
+        [plan]="plan"
+        [active]="isActive(i)">
+      </app-plan-card-dom-injection>
+
+    </swiper-slide>
+  </swiper-container>
+
+  <div class="nav-wrapper" *ngIf="plans.length > 1">
+    <button class="nav" (click)="prev()">‹</button>
+    <button class="nav" (click)="next()">›</button>
+  </div>
+</div>

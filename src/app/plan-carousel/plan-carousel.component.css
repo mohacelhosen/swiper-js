@@ -1,0 +1,64 @@
+.carousel-container {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.plan-swiper {
+  display: block;
+  width: 100%;
+  padding-bottom: 60px; /* space for bottom buttons */
+}
+
+swiper-slide {
+  display: flex;
+  justify-content: center;
+}
+
+.nav-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10rem;
+}
+
+.nav {
+  background: white;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plan-slide {
+  width: 340px;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.plan-slide.active {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 3;
+}
+
+.plan-slide.side {
+  transform: scale(0.92);
+  opacity: 0.45;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+
+.plan-slide:not(.active):not(.side) {
+  opacity: 0;
+  pointer-events: none;
+}
